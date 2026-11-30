@@ -5,17 +5,20 @@ extends Control
 
 signal closed
 
+## [clavier, arcade, action]   ("—" = pas disponible)
 const CONTROLS := [
-	["A / ←   et   D / →", "Se déplacer"],
-	["Espace / W", "Sauter"],
-	["J", "Attaquer à l'épée"],
-	["E / Entrée", "Entrer dans un portail · Utiliser la fontaine"],
-	["Échap / P", "Pause"],
-	["Ctrl + M", "Couper / remettre le son"],
-	["F11", "Plein écran / fenêtré"],
-	["F12", "Mode débogage"],
-	["Ctrl + K", "Triche : éliminer toutes les fourmis"],
-	["Ctrl + L", "Triche : monter d'un niveau"],
+	["A / ←   D / →", "Joystick", "Se déplacer"],
+	["Espace / W", "A", "Sauter"],
+	["J", "X", "Attaquer à l'épée"],
+	["E / Entrée", "B", "Portail · Fontaine"],
+	["Échap / P", "Start", "Pause"],
+	["—", "Start + Select", "Quitter le jeu"],
+	["Flèches + Entrée", "Joystick + A / B", "Naviguer dans les menus"],
+	["Ctrl + M", "—", "Couper / remettre le son"],
+	["F11", "—", "Plein écran / fenêtré"],
+	["F12", "—", "Mode débogage"],
+	["Ctrl + K", "—", "Triche : éliminer toutes les fourmis"],
+	["Ctrl + L", "—", "Triche : monter d'un niveau"],
 ]
 
 @onready var controls_grid: GridContainer = %ControlsGrid
@@ -29,9 +32,13 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
 	position = Vector2.ZERO
 	size = get_viewport_rect().size
+	var header_color := Color(0.88, 0.63, 1.0)
+	for header in ["Clavier", "Arcade", "Action"]:
+		controls_grid.add_child(_make_label(header, header_color))
 	for control in CONTROLS:
 		controls_grid.add_child(_make_label(control[0], Color(1.0, 0.82, 0.3)))
-		controls_grid.add_child(_make_label(control[1], Color(0.92, 0.92, 0.92)))
+		controls_grid.add_child(_make_label(control[1], Color(0.5, 0.85, 1.0)))
+		controls_grid.add_child(_make_label(control[2], Color(0.92, 0.92, 0.92)))
 	back_button.pressed.connect(close)
 
 
