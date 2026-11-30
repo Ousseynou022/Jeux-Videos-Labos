@@ -75,7 +75,6 @@ func _spawn_enemies(data: Dictionary, floor_y: float) -> void:
 		if data.has("boss_name"):
 			_show_boss_bar(enemy, data["boss_name"])
 
-## Barre de vie du boss (seulement pour les arènes qui ont un "boss_name")
 func _show_boss_bar(boss: Enemy, boss_name: String) -> void:
 	var bar := BossBar.new()
 	add_child(bar)

@@ -81,7 +81,7 @@ height = 500.0
 
 [node name="Waterfall2" parent="Waterfalls" unique_id=224265755 instance=ExtResource("8_dlabj")]
 position = Vector2(5007, 592)
-height = 250.0
+height = 350.0
 metadata/_edit_group_ = true
 
 [node name="Platforms" type="Node2D" parent="." unique_id=1510276687]

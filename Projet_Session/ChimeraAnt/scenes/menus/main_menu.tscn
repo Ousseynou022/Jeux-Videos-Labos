@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://j5qx7i0koclo" path="res://assets/backgrounds/menu_background.png" id="1_xqga4"]
 [ext_resource type="AudioStream" uid="uid://dfojexycoemc3" path="res://assets/audio/music/theme.ogg" id="2_6bivr"]
 [ext_resource type="PackedScene" uid="uid://ckw5vlvhcij8b" path="res://scenes/menus/options_menu.tscn" id="3_2o76q"]
-[ext_resource type="PackedScene" uid="uid://cngqpg8olp7qr" path="res://scenes/menus/instructions_panel.tscn" id="5_ng0o5"]
+[ext_resource type="PackedScene" path="res://scenes/menus/instructions_panel.tscn" id="5_ng0o5"]
 [ext_resource type="PackedScene" uid="uid://vk8ekk13rboq" path="res://scenes/menus/scores_panel.tscn" id="6_8r73w"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ovrgc"]
@@ -148,6 +148,7 @@ layout_mode = 1
 
 [node name="ScoresPanel" parent="." unique_id=20773440 instance=ExtResource("6_8r73w")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="ButtonsBox/StartButton" to="." method="_on_start_button_pressed"]

@@ -23,6 +23,12 @@ const CONTROLS := [
 
 
 func _ready() -> void:
+	# Le panneau couvre toujours tout l'écran, peu importe la taille de son parent
+	# (le menu Options est un petit Control, le menu principal un plein écran)
+	top_level = true
+	set_anchors_preset(Control.PRESET_TOP_LEFT)
+	position = Vector2.ZERO
+	size = get_viewport_rect().size
 	for control in CONTROLS:
 		controls_grid.add_child(_make_label(control[0], Color(1.0, 0.82, 0.3)))
 		controls_grid.add_child(_make_label(control[1], Color(0.92, 0.92, 0.92)))
@@ -32,7 +38,7 @@ func _ready() -> void:
 func _make_label(text: String, color: Color) -> Label:
 	var label := Label.new()
 	label.text = text
-	label.add_theme_font_size_override("font_size", 26)
+	label.add_theme_font_size_override("font_size", 22)
 	label.add_theme_color_override("font_color", color)
 	return label
 

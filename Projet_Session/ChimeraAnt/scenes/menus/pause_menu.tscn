@@ -33,6 +33,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="PausePanel/PanelContainer/VBoxContainer" unique_id=1466738834]
 layout_mode = 2
 text = "PAUSE"
+horizontal_alignment = 1
 
 [node name="ResumeButton" type="Button" parent="PausePanel/PanelContainer/VBoxContainer" unique_id=617877516]
 unique_name_in_owner = true
@@ -60,7 +61,7 @@ text = "quitter"
 
 [node name="OptionsMenu" parent="." unique_id=2045940563 instance=ExtResource("1_fwndu")]
 unique_name_in_owner = true
-offset_left = 936.0
-offset_top = 175.0
-offset_right = 991.0
-offset_bottom = 215.0
+offset_left = 1368.0
+offset_top = 483.0
+offset_right = 1423.0
+offset_bottom = 523.0

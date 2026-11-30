@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ckw5vlvhcij8b"]
 
 [ext_resource type="Script" uid="uid://pdar3r4hbiho" path="res://scripts/menus/options_menu.gd" id="1_bp0ux"]
+[ext_resource type="PackedScene" path="res://scenes/menus/instructions_panel.tscn" id="2_60mby"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bp0ux"]
 bg_color = Color(0.86270213, 0.48594254, 0.3019114, 1)
@@ -31,6 +32,7 @@ theme_override_constants/separation = 40
 [node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=610378092]
 layout_mode = 2
 text = "OPTIONS"
+horizontal_alignment = 1
 
 [node name="GridContainer" type="GridContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1822137186]
 layout_mode = 2
@@ -69,8 +71,26 @@ layout_mode = 2
 max_value = 1.0
 step = 0.05
 
+[node name="Label4" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=428471554]
+layout_mode = 2
+text = "Difficulté"
+
+[node name="DifficultyOption" type="OptionButton" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer" unique_id=1901534717]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HelpButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1056906984]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxFlat_bp0ux")
+text = "AIDE ET CONTRÔLES"
+
 [node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1710498356]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/hover = SubResource("StyleBoxFlat_bp0ux")
 text = "RETOUR"
+
+[node name="InstructionsPanel" parent="." unique_id=2038065624 instance=ExtResource("2_60mby")]
+unique_name_in_owner = true
+layout_mode = 1
