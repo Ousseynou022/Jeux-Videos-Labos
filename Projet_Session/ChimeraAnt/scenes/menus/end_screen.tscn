@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://dbbyugsrbveu2"]
+
+[ext_resource type="Script" uid="uid://81dyx82qp2pq" path="res://scripts/menus/end_screen.gd" id="1_end"]
+[ext_resource type="Texture2D" uid="uid://cv3p243eushti" path="res://assets/backgrounds/arenas/arene_reine.png" id="2_bg"]
+[ext_resource type="AudioStream" uid="uid://dfojexycoemc3" path="res://assets/audio/music/theme.ogg" id="3_music"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h"]
+bg_color = Color(0.93333334, 0.50980395, 0.93333334, 0.15686275)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8784314, 0.627451, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="EndScreen" type="Control" unique_id=634889040]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_end")
+music = ExtResource("3_music")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1185531075]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=56554627]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0, 0.08, 0.72)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1572938340]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=2129223303]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TitleLabel" type="Label" parent="Center/VBox" unique_id=547635965]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 120
+text = "VICTOIRE"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Center/VBox" unique_id=1608743984]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+text = "Sous-titre"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Center/VBox" unique_id=135491212]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 56
+text = "Score : 0"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="Center/VBox" unique_id=746736594]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "Statistiques"
+horizontal_alignment = 1
+
+[node name="RecordLabel" type="Label" parent="Center/VBox" unique_id=275249505]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.878, 0.627, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 36
+text = "NOUVEAU RECORD"
+horizontal_alignment = 1
+
+[node name="ButtonsBox" type="HBoxContainer" parent="Center/VBox" unique_id=1479822601]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="ReplayButton" type="Button" parent="Center/VBox/ButtonsBox" unique_id=195926292]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_focus_color = Color(0.96862745, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.96862745, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h")
+theme_override_styles/focus = SubResource("StyleBoxFlat_h")
+text = "Rejouer"
+
+[node name="MenuButton" type="Button" parent="Center/VBox/ButtonsBox" unique_id=1653197622]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_focus_color = Color(0.96862745, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.96862745, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h")
+theme_override_styles/focus = SubResource("StyleBoxFlat_h")
+text = "Menu principal"
+
+[node name="QuitButton" type="Button" parent="Center/VBox/ButtonsBox" unique_id=439507898]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_focus_color = Color(0.96862745, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.96862745, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_n")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h")
+theme_override_styles/focus = SubResource("StyleBoxFlat_h")
+text = "Quitter"

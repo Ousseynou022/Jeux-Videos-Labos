@@ -60,7 +60,6 @@ func _ready() -> void:
 	_spawn_enemies(data, floor_y)
 	_show_title()
 
-# Place les ennemis de l'arène, répartis sur la droite
 func _spawn_enemies(data: Dictionary, floor_y: float) -> void:
 	var scene: PackedScene = data["enemy_scene"]
 	if scene == null:
@@ -74,7 +73,6 @@ func _spawn_enemies(data: Dictionary, floor_y: float) -> void:
 		enemies.add_child(enemy)
 
 
-# Le nom de l'arène en fondu
 func _show_title() -> void:
 	title_label.modulate.a = 0.0
 	var tween := create_tween()
@@ -91,4 +89,8 @@ func _on_arena_cleared() -> void:
 	title_label.text = "Victoire !"
 	_show_title()
 	Audio.play_sfx("victory", 0.0)
-	GameState.add_xp(GameState.ARENA_CLEAR_XP)  
+	GameState.add_xp(GameState.ARENA_CLEAR_XP) 
+	if GameState.arena_id == 3:
+		exit_portal.queue_free()   # pas de retour au camp 
+		await get_tree().create_timer(3.0).timeout
+		GameState.finish_game(true) 
