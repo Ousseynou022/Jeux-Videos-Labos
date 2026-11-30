@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://cngqpg8olp7qr"]
+
+[ext_resource type="Script" uid="uid://dbjgnhf1igfj6" path="res://scripts/menus/instructions_panel.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 60.0
+content_margin_top = 40.0
+content_margin_right = 60.0
+content_margin_bottom = 40.0
+bg_color = Color(0.06, 0.02, 0.1, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8784314, 0.627451, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxEmpty" id="BtnN"]
+
+[sub_resource type="StyleBoxFlat" id="BtnH"]
+bg_color = Color(0.93333334, 0.50980395, 0.93333334, 0.15686275)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8784314, 0.627451, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="InstructionsPanel" type="Control" unique_id=1412296552]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=895223094]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0, 0.05, 0.85)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1030261075]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=2046466737]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel" unique_id=1790026074]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Title" type="Label" parent="Center/Panel/VBox" unique_id=163765688]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8784314, 0.627451, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 56
+text = "INSTRUCTIONS"
+horizontal_alignment = 1
+
+[node name="Goal" type="Label" parent="Center/Panel/VBox" unique_id=519431090]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.92, 0.92, 1)
+theme_override_font_sizes/font_size = 24
+text = "BUT DU JEU : la Reine Chimère menace le camp. Traverse les portails, bats les fourmis pour gagner de l'XP et monter de niveau, puis affronte la Reine dans l'Antre de la lune rouge.
+
+• Chaque portail demande un niveau minimum (affiché au-dessus).
+• La fontaine du camp remet tes PV au maximum.
+• Tu as 3 vies : à 0, c'est la défaite. Ton score est enregistré à la fin."
+autowrap_mode = 3
+
+[node name="ControlsTitle" type="Label" parent="Center/Panel/VBox" unique_id=1251109628]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8784314, 0.627451, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "CONTRÔLES"
+horizontal_alignment = 1
+
+[node name="ControlsGrid" type="GridContainer" parent="Center/Panel/VBox" unique_id=1360870333]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 60
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="BackButton" type="Button" parent="Center/Panel/VBox" unique_id=1004619558]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_focus_color = Color(0.96862745, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.96862745, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("BtnN")
+theme_override_styles/pressed = SubResource("BtnH")
+theme_override_styles/hover = SubResource("BtnH")
+theme_override_styles/focus = SubResource("BtnH")
+text = "RETOUR"

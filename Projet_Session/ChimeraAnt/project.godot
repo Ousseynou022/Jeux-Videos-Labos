@@ -28,6 +28,7 @@ driver/mix_rate=48000
 Settings="*uid://cr8ffwc7y2ba1"
 GameState="*uid://knlkgvdrru4r"
 Audio="*uid://c0a5y1d8n307m"
+Debug="*uid://b3daj2d4gvqa3"
 
 [display]
 

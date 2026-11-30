@@ -1,0 +1,51 @@
+class_name InstructionsPanel
+extends Control
+## AIDE INTÉGRÉE : contrôles du jeu + but du jeu.
+## Pour changer une touche affichée, modifie seulement le tableau CONTROLS.
+
+signal closed
+
+const CONTROLS := [
+	["A / ←   et   D / →", "Se déplacer"],
+	["Espace / W", "Sauter"],
+	["J", "Attaquer à l'épée"],
+	["E / Entrée", "Entrer dans un portail · Utiliser la fontaine"],
+	["Échap / P", "Pause"],
+	["Ctrl + M", "Couper / remettre le son"],
+	["F12", "Mode débogage"],
+]
+
+@onready var controls_grid: GridContainer = %ControlsGrid
+@onready var back_button: Button = %BackButton
+
+
+func _ready() -> void:
+	for control in CONTROLS:
+		controls_grid.add_child(_make_label(control[0], Color(1.0, 0.82, 0.3)))
+		controls_grid.add_child(_make_label(control[1], Color(0.92, 0.92, 0.92)))
+	back_button.pressed.connect(close)
+
+
+func _make_label(text: String, color: Color) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", 26)
+	label.add_theme_color_override("font_color", color)
+	return label
+
+
+func open() -> void:
+	visible = true
+	back_button.grab_focus()
+
+
+func close() -> void:
+	visible = false
+	closed.emit()
+
+
+## Échap ferme aussi le panneau
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		close()
