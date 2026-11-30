@@ -12,7 +12,10 @@ const CONTROLS := [
 	["E / Entrée", "Entrer dans un portail · Utiliser la fontaine"],
 	["Échap / P", "Pause"],
 	["Ctrl + M", "Couper / remettre le son"],
+	["F11", "Plein écran / fenêtré"],
 	["F12", "Mode débogage"],
+	["Ctrl + K", "Triche : éliminer toutes les fourmis"],
+	["Ctrl + L", "Triche : monter d'un niveau"],
 ]
 
 @onready var controls_grid: GridContainer = %ControlsGrid

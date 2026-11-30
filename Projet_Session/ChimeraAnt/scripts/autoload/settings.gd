@@ -4,12 +4,15 @@ const SAVE_PATH := "user://settings.cfg"
 
 
 var volumes := {"Master": 1.0, "Music": 0.8, "SFX": 0.8}
-
+var fullscreen := true  
+var difficulty := 1     
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS   #pause
 	load_settings()
 	for bus_name in volumes:
 		_apply_volume(bus_name)
+	_apply_fullscreen()
 
 
 func get_volume(bus_name: String) -> float:
@@ -34,6 +37,9 @@ func save_settings() -> void:
 	var config := ConfigFile.new()
 	for bus_name in volumes:
 		config.set_value("audio", bus_name, volumes[bus_name])
+		
+	config.set_value("display", "fullscreen", fullscreen)
+	config.set_value("game", "difficulty", difficulty)
 	config.save(SAVE_PATH)
 
 func load_settings() -> void:
@@ -43,3 +49,26 @@ func load_settings() -> void:
 	for bus_name in volumes:
 		var value: float = config.get_value("audio", bus_name, volumes[bus_name])
 		volumes[bus_name] = clampf(value, 0.0, 1.0) 
+		
+	fullscreen = config.get_value("display", "fullscreen", fullscreen)
+	difficulty = clampi(config.get_value("game", "difficulty", difficulty), 0, 2)
+		
+		
+## F11
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
+		set_fullscreen(not fullscreen)
+		save_settings()
+		get_viewport().set_input_as_handled()
+
+
+func set_fullscreen(value: bool) -> void:
+	fullscreen = value
+	_apply_fullscreen()
+
+
+func _apply_fullscreen() -> void:
+	if fullscreen:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)

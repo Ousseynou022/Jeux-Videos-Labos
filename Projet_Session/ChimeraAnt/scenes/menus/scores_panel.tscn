@@ -32,8 +32,7 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[node name="ScoresPanel" type="Control" unique_id=20773440]
-visible = false
+[node name="ScoresPanel" type="Control" unique_id=635859750]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,7 +41,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="Dim" type="ColorRect" parent="." unique_id=851585998]
+[node name="Dim" type="ColorRect" parent="." unique_id=2053800873]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -51,7 +50,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.02, 0, 0.05, 0.85)
 
-[node name="Center" type="CenterContainer" parent="." unique_id=1366579727]
+[node name="Center" type="CenterContainer" parent="." unique_id=4396961]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -59,15 +58,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="PanelContainer" parent="Center" unique_id=25878622]
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1684428008]
 layout_mode = 2
 theme_override_styles/panel = SubResource("Panel")
 
-[node name="VBox" type="VBoxContainer" parent="Center/Panel" unique_id=1520417072]
+[node name="VBox" type="VBoxContainer" parent="Center/Panel" unique_id=40584336]
 layout_mode = 2
 theme_override_constants/separation = 28
 
-[node name="Title" type="Label" parent="Center/Panel/VBox" unique_id=1738220157]
+[node name="Title" type="Label" parent="Center/Panel/VBox" unique_id=389731711]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8784314, 0.627451, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -76,15 +75,15 @@ theme_override_font_sizes/font_size = 56
 text = "MEILLEURS SCORES"
 horizontal_alignment = 1
 
-[node name="ScoresGrid" type="GridContainer" parent="Center/Panel/VBox" unique_id=697746868]
+[node name="ScoresGrid" type="GridContainer" parent="Center/Panel/VBox" unique_id=1080596481]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 14
-columns = 5
+columns = 6
 
-[node name="EmptyLabel" type="Label" parent="Center/Panel/VBox" unique_id=2103612895]
+[node name="EmptyLabel" type="Label" parent="Center/Panel/VBox" unique_id=157313278]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
@@ -94,7 +93,7 @@ text = "Aucun score pour l'instant.
 Termine une partie pour entrer dans le top 5 !"
 horizontal_alignment = 1
 
-[node name="BackButton" type="Button" parent="Center/Panel/VBox" unique_id=589858511]
+[node name="BackButton" type="Button" parent="Center/Panel/VBox" unique_id=1260416008]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 70)
 layout_mode = 2

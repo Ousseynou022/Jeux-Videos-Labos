@@ -29,6 +29,7 @@ const ARENAS := {
 		"floor_y": 745.0,
 		"enemy_scene": REINE,
 		"enemy_count": 1,
+		"boss_name": "REINE CHIMÈRE", 
 		"spawn_spacing": 0.0,
 		"spawn_height": 0.0,
 	},
@@ -71,7 +72,14 @@ func _spawn_enemies(data: Dictionary, floor_y: float) -> void:
 		enemy.position = Vector2(900 + i * spacing, floor_y - height)
 		enemy.died.connect(_on_enemy_died)
 		enemies.add_child(enemy)
+		if data.has("boss_name"):
+			_show_boss_bar(enemy, data["boss_name"])
 
+## Barre de vie du boss (seulement pour les arènes qui ont un "boss_name")
+func _show_boss_bar(boss: Enemy, boss_name: String) -> void:
+	var bar := BossBar.new()
+	add_child(bar)
+	bar.setup(boss, "%s  ·  %s" % [boss_name, GameState.difficulty_data()["name"]])
 
 func _show_title() -> void:
 	title_label.modulate.a = 0.0

@@ -1,9 +1,9 @@
 extends Control
-## ÉCRAN DE FIN 
+## ÉCRAN DE FIN : s'affiche après la victoire contre la Reine ou quand on n'a plus de vies.
+## Le contenu change selon GameState.victory.
 
-
-const VICTORY_COLOR := Color(1.0, 0.82, 0.3)   
-const DEFEAT_COLOR := Color(0.9, 0.15, 0.15) 
+const VICTORY_COLOR := Color(1.0, 0.82, 0.3)   # or
+const DEFEAT_COLOR := Color(0.9, 0.15, 0.15)   # rouge sang
 
 @export var music: AudioStream
 
@@ -31,8 +31,10 @@ func _ready() -> void:
 		title_label.modulate = DEFEAT_COLOR
 		subtitle_label.text = "Les fourmis chimères ont eu raison de toi…"
 
-	stats_label.text = "Niveau atteint : %d\nEnnemis vaincus : %d\nTemps de jeu : %s" % [
-		GameState.level, GameState.enemies_killed, GameState.format_time(GameState.play_time)]
+	var diff := GameState.difficulty_data()
+	stats_label.text = "Difficulté : %s (score ×%s)\nNiveau atteint : %d\nEnnemis vaincus : %d\nTemps de jeu : %s" % [
+		diff["name"], str(diff["score"]), GameState.level, GameState.enemies_killed,
+		GameState.format_time(GameState.play_time)]
 
 	if GameState.last_rank == 0:
 		record_label.text = "★ NOUVEAU RECORD ! ★"
@@ -49,6 +51,7 @@ func _ready() -> void:
 	replay_button.grab_focus()
 
 
+## Petite animation d'entrée : le titre grossit, puis le score défile
 func _play_intro() -> void:
 	title_label.pivot_offset = title_label.size / 2
 	title_label.scale = Vector2(0.3, 0.3)

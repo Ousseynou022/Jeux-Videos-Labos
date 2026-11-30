@@ -1,9 +1,10 @@
 class_name ScoresPanel
 extends Control
-## MEILLEURS SCORES(user://scores.cfg)
+## MEILLEURS SCORES : affiche le top 5 sauvegardé par GameState (user://scores.cfg).
+
 signal closed
 
-const HEADERS := ["#", "Score", "Niveau", "Temps", "Résultat"]
+const HEADERS := ["#", "Score", "Classe", "Niveau", "Temps", "Résultat"]
 const GOLD := Color(1.0, 0.82, 0.3)
 const LIGHT := Color(0.92, 0.92, 0.92)
 
@@ -45,6 +46,7 @@ func _refresh() -> void:
 		var color := GOLD if i == 0 else LIGHT
 		_add_cell(str(i + 1), color)
 		_add_cell(str(entry["score"]), color)
+		_add_cell(entry.get("difficulty", "Classe A"), color)   # .get : vieux scores sans classe
 		_add_cell(str(entry["level"]), color)
 		_add_cell(GameState.format_time(entry["time"]), color)
 		_add_cell("Victoire" if entry["victory"] else "Défaite", color)
@@ -54,7 +56,7 @@ func _add_cell(text: String, color: Color) -> void:
 	var label := Label.new()
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.custom_minimum_size.x = 150
+	label.custom_minimum_size.x = 140
 	label.add_theme_font_size_override("font_size", 28)
 	label.add_theme_color_override("font_color", color)
 	scores_grid.add_child(label)

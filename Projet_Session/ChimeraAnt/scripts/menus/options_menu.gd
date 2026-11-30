@@ -6,6 +6,7 @@ signal closed
 @onready var master_slider: HSlider = %MasterSlider
 @onready var music_slider: HSlider = %MusicSlider
 @onready var sfx_slider: HSlider = %SfxSlider
+@onready var difficulty_option: OptionButton = %DifficultyOption
 @onready var back_button: Button = %BackButton
 
 
@@ -18,6 +19,12 @@ func _ready() -> void:
 	master_slider.value_changed.connect(_on_master_changed)
 	music_slider.value_changed.connect(_on_music_changed)
 	sfx_slider.value_changed.connect(_on_sfx_changed)
+	# Liste des difficultés (Classe D / A / S), remplie à partir de GameState
+	for diff in GameState.DIFFICULTIES:
+		difficulty_option.add_item(diff["label"])
+	difficulty_option.select(Settings.difficulty)
+	difficulty_option.item_selected.connect(_on_difficulty_selected)
+
 	back_button.pressed.connect(close)
 
 
@@ -42,3 +49,8 @@ func _on_music_changed(value: float) -> void:
 
 func _on_sfx_changed(value: float) -> void:
 	Settings.set_volume("SFX", value)
+
+
+## La nouvelle difficulté s'applique à la PROCHAINE partie (Jouer ou Recommencer)
+func _on_difficulty_selected(index: int) -> void:
+	Settings.difficulty = index

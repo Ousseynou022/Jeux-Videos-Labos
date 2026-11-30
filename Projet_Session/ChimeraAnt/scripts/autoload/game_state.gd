@@ -11,6 +11,13 @@ const SCORES_FILE := "user://scores.cfg"
 const MAX_SCORES := 5             # on garde le top 5
 const VICTORY_BONUS := 1000       # points pour avoir vaincu la Reine
 const LIFE_BONUS := 250           # points par vie restante à la victoire
+
+
+const DIFFICULTIES := [
+	{"name": "Classe D", "label": "Classe D  (facile)",    "enemy_health": 0.6, "enemy_damage": 0.5, "enemy_cooldown": 1.4, "score": 0.5},
+	{"name": "Classe A", "label": "Classe A  (normal)",    "enemy_health": 1.0, "enemy_damage": 1.0, "enemy_cooldown": 1.0, "score": 1.0},
+	{"name": "Classe S", "label": "Classe S  (difficile)", "enemy_health": 1.5, "enemy_damage": 1.6, "enemy_cooldown": 0.7, "score": 2.0},
+]
 const MAX_LIVES := 3
 const BASE_MAX_HEALTH := 100
 const HEALTH_PER_LEVEL := 10      # PV max gagnés à chaque niveau
@@ -33,6 +40,7 @@ var enemies_killed := 0
 var play_time := 0.0          # en secondes (n'avance pas pendant la pause)
 var timer_running := false
 var victory := false          # la partie s'est-elle finie par une victoire ?
+var difficulty := 1           # difficulté de la partie en cours (fixée au lancement)
 var last_rank := -1           # place de la dernière partie dans le top 5 (-1 = pas classée)
 var high_scores: Array = []   # liste de { "score", "level", "time", "victory" }
 
@@ -60,9 +68,14 @@ func reset() -> void:
 	timer_running = true
 	victory = false
 	last_rank = -1
+	difficulty = Settings.difficulty   # le choix des options s'applique à la nouvelle partie
 
 
 ## XP nécessaire pour passer au niveau suivant (100, puis 200, puis 300…)
+func difficulty_data() -> Dictionary:
+	return DIFFICULTIES[difficulty]
+
+
 func xp_needed() -> int:
 	return 100 * level
 
@@ -108,13 +121,15 @@ func finish_game(won: bool) -> void:
 	timer_running = false
 	if won:
 		score += VICTORY_BONUS + lives * LIFE_BONUS
+	score = roundi(score * difficulty_data()["score"])   # Classe S rapporte plus
 	last_rank = _record_score()
 	get_tree().change_scene_to_file(END_SCENE)
 
 
 ## Ajoute la partie au tableau des meilleurs scores. Renvoie sa place (0 = 1re) ou -1.
 func _record_score() -> int:
-	var entry := {"score": score, "level": level, "time": play_time, "victory": victory}
+	var entry := {"score": score, "level": level, "time": play_time, "victory": victory,
+		"difficulty": difficulty_data()["name"]}
 	high_scores.append(entry)
 	high_scores.sort_custom(func(a, b): return a["score"] > b["score"])
 	high_scores = high_scores.slice(0, MAX_SCORES)

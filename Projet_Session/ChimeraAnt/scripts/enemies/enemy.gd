@@ -3,17 +3,17 @@ extends CharacterBody2D
 ## Ennemi de base
 
 signal died
+signal health_changed(current: int, maximum: int)   
 
 @export var max_health := 3
 @export var patrol_speed := 120.0
 @export var chase_speed := 260.0
-@export var patrol_distance := 250.0 
-@export var detect_range := 550.0    
-@export var attack_range := 130.0     
-@export var attack_cooldown := 1.2    
+@export var patrol_distance := 250.0  # demi-largeur de la zone de patrouille
+@export var detect_range := 550.0     # distance où il repère le joueur
+@export var attack_range := 130.0     # distance où il attaque
+@export var attack_cooldown := 1.2    # secondes entre deux attaques
 @export var damage := 10
-@export var xp_reward := 25 
-		  
+@export var xp_reward := 25           # XP gagnée en la tuant
 
 var health := 0
 var player: Player = null
@@ -28,8 +28,17 @@ var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 func _ready() -> void:
 	add_to_group("enemies")
+	_apply_difficulty()
 	health = max_health
 	spawn_x = position.x
+
+
+## Ajuste les statistiques selon la classe choisie (D / A / S)
+func _apply_difficulty() -> void:
+	var diff := GameState.difficulty_data()
+	max_health = maxi(1, roundi(max_health * diff["enemy_health"]))
+	damage = maxi(1, roundi(damage * diff["enemy_damage"]))
+	attack_cooldown *= diff["enemy_cooldown"]
 
 
 func _physics_process(delta: float) -> void:
@@ -67,7 +76,8 @@ func is_dead() -> bool:
 func take_damage(amount: int, from_x: float) -> void:
 	if is_dead():
 		return
-	health -= amount
+	health = maxi(health - amount, 0)
+	health_changed.emit(health, max_health)
 	knock_direction = signf(global_position.x - from_x)
 	if health <= 0:
 		state_machine.change_state("Dead")
