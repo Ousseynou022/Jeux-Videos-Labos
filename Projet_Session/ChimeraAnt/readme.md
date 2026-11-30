@@ -1,6 +1,6 @@
 # Chimera Ant
 
-**Créateur :** Baye Ousseynou — 420-0SW Programmation jeux et multimédias, Cégep de Shawinigan (automne 2026)
+**Créateur :** Baye Ousseynou Diagne— 420-0SW Programmation jeux et multimédias, Cégep de Shawinigan (automne 2026)
 
 _Chimera Ant_ est un jeu d'action-RPG 2D en vue de côté, fait avec Godot 4. Le héros part d'un camp au pied de la lune rouge. Par des portails, il traverse trois arènes de plus en plus dangereuses : une forêt de fourmis soldats, un désert volcanique envahi par un essaim de fourmis ailées, puis l'antre de la Reine Chimère. L'objectif est de gagner de l'XP pour débloquer chaque portail, de vaincre la Reine avant de perdre ses 3 vies et de faire le meilleur score possible, dans l'une des trois difficultés inspirées des rangs de _Solo Leveling_ (Classe D, A ou S).
 
