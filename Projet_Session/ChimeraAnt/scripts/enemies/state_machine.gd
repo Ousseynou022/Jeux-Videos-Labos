@@ -1,6 +1,6 @@
 class_name StateMachine
 extends Node
-## Machine à états finis : garde UN état actif et gère les transitions.
+## Machine à états finis 
 
 @export var initial_state: State
 
@@ -8,12 +8,10 @@ var current_state: State
 
 
 func _ready() -> void:
-	# Chaque état enfant reçoit une référence vers l'ennemi (la racine de la scène)
 	for child in get_children():
 		if child is State:
 			child.enemy = owner
 	current_state = initial_state
-	# On attend que l'ennemi soit prêt (ses @onready) avant d'entrer dans le 1er état
 	current_state.enter.call_deferred()
 
 

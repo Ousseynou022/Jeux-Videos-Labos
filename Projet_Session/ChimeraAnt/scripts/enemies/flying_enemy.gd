@@ -87,9 +87,9 @@ func flock_direction(target: Vector2) -> Vector2:
 		if distance == 0.0 or distance > neighbor_radius:
 			continue
 		neighbors += 1
-		alignment += other.velocity          # 2) ALIGNEMENT : même direction que les voisines
-		center += other.global_position      # 3) COHÉSION : vers le centre du groupe
-		if distance < separation_radius:     # 1) SÉPARATION : s'écarter si trop proche
+		alignment += other.velocity          # 2-ALIGNEMENT 
+		center += other.global_position      # 3-COHÉSION
+		if distance < separation_radius:     # 1-SÉPARATION 
 			separation += offset.normalized() * (1.0 - distance / separation_radius)
 
 	var direction := (target - global_position).normalized() * target_weight

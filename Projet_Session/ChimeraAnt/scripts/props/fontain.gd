@@ -19,7 +19,6 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	# Le halo « respire » doucement
 	time += delta
 	glow.modulate.a = 0.45 + 0.15 * sin(time * 2.0)
 
@@ -45,7 +44,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _heal_player() -> void:
 	if GameState.player_health >= GameState.player_max_health:
-		return  # déjà en pleine forme
+		return 
 	var player := get_tree().get_first_node_in_group("player") as Player
 	if player == null:
 		return

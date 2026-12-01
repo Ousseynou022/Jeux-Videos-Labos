@@ -1,16 +1,16 @@
 extends Node
 
-signal xp_changed                 # l'XP a changé (pour le HUD)
-signal leveled_up(new_level: int) # le joueur vient de monter de niveau
+signal xp_changed                 
+signal leveled_up(new_level: int) 
 
 const HUB_SCENE := "res://scenes/world/world.tscn"
 const ARENA_SCENE := "res://scenes/arena/arena.tscn"
 const MAIN_MENU_SCENE := "res://scenes/menus/main_menu.tscn"
 const END_SCENE := "res://scenes/menus/end_screen.tscn"
 const SCORES_FILE := "user://scores.cfg"
-const MAX_SCORES := 5             # on garde le top 5
-const VICTORY_BONUS := 1000       # points pour avoir vaincu la Reine
-const LIFE_BONUS := 250           # points par vie restante à la victoire
+const MAX_SCORES := 5            
+const VICTORY_BONUS := 1000       
+const LIFE_BONUS := 250           
 
 
 const DIFFICULTIES := [
@@ -20,11 +20,11 @@ const DIFFICULTIES := [
 ]
 const MAX_LIVES := 3
 const BASE_MAX_HEALTH := 100
-const HEALTH_PER_LEVEL := 10      # PV max gagnés à chaque niveau
-const ARENA_CLEAR_XP := 50        # bonus d'XP quand une arène est vidée
+const HEALTH_PER_LEVEL := 10     
+const ARENA_CLEAR_XP := 50       
 
-var arena_id := 0              # arène choisie : 1, 2 ou 3
-var hub_spawn := Vector2.ZERO  # où réapparaître dans le hub au retour
+var arena_id := 0              
+var hub_spawn := Vector2.ZERO
 var has_hub_spawn := false
 
 var player_max_health := BASE_MAX_HEALTH
@@ -34,15 +34,14 @@ var lives := MAX_LIVES
 var level := 1
 var xp := 0
 
-# --- Pointage et statistiques de la partie
 var score := 0
 var enemies_killed := 0
-var play_time := 0.0          # en secondes (n'avance pas pendant la pause)
+var play_time := 0.0         
 var timer_running := false
-var victory := false          # la partie s'est-elle finie par une victoire ?
-var difficulty := 1           # difficulté de la partie en cours (fixée au lancement)
-var last_rank := -1           # place de la dernière partie dans le top 5 (-1 = pas classée)
-var high_scores: Array = []   # liste de { "score", "level", "time", "victory" }
+var victory := false          
+var difficulty := 1           
+var last_rank := -1          
+var high_scores: Array = []   
 
 
 func _ready() -> void:
@@ -68,10 +67,9 @@ func reset() -> void:
 	timer_running = true
 	victory = false
 	last_rank = -1
-	difficulty = Settings.difficulty   # le choix des options s'applique à la nouvelle partie
+	difficulty = Settings.difficulty  
 
 
-## XP nécessaire pour passer au niveau suivant (100, puis 200, puis 300…)
 func difficulty_data() -> Dictionary:
 	return DIFFICULTIES[difficulty]
 
@@ -80,10 +78,9 @@ func xp_needed() -> int:
 	return 100 * level
 
 
-## Ajoute de l'XP. Si la barre est pleine, on monte de niveau (plusieurs fois si besoin).
 func add_xp(amount: int) -> void:
 	xp += amount
-	score += amount   # chaque point d'XP gagné compte aussi dans le pointage
+	score += amount   
 	while xp >= xp_needed():
 		xp -= xp_needed()
 		level += 1
@@ -104,18 +101,15 @@ func return_to_hub() -> void:
 	get_tree().change_scene_to_file(HUB_SCENE)
 
 
-## Appelée quand les PV du joueur tombent à 0
 func player_defeated() -> void:
 	lives -= 1
 	if lives <= 0:
-		finish_game(false)   # plus de vies : fin perdante
+		finish_game(false)   
 	else:
-		# Éjecté du portail avec la moitié de sa vie
 		player_health = int(player_max_health * 0.5)
 		return_to_hub()
 
 
-## Termine la partie (victoire ou défaite) et affiche l'écran de fin
 func finish_game(won: bool) -> void:
 	victory = won
 	timer_running = false
@@ -126,7 +120,6 @@ func finish_game(won: bool) -> void:
 	get_tree().change_scene_to_file(END_SCENE)
 
 
-## Ajoute la partie au tableau des meilleurs scores. Renvoie sa place (0 = 1re) ou -1.
 func _record_score() -> int:
 	var entry := {"score": score, "level": level, "time": play_time, "victory": victory,
 		"difficulty": difficulty_data()["name"]}
@@ -150,6 +143,6 @@ func load_scores() -> void:
 
 
 ## Transforme des secondes en texte « mm:ss »
-static func format_time(seconds: float) -> String:
+func format_time(seconds: float) -> String:
 	var total := int(seconds)
-	return "%02d:%02d" % [total / 60, total % 60]
+	return "%02d:%02d" % [total / 60.0, total % 60]

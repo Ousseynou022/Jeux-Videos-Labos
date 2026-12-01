@@ -1,11 +1,8 @@
 class_name InstructionsPanel
 extends Control
-## AIDE INTÉGRÉE : contrôles du jeu + but du jeu.
-## Pour changer une touche affichée, modifie seulement le tableau CONTROLS.
 
 signal closed
 
-## [clavier, arcade, action]   ("—" = pas disponible)
 const CONTROLS := [
 	["A / ←   D / →", "Joystick", "Se déplacer"],
 	["Espace / W", "A", "Sauter"],
@@ -26,8 +23,6 @@ const CONTROLS := [
 
 
 func _ready() -> void:
-	# Le panneau couvre toujours tout l'écran, peu importe la taille de son parent
-	# (le menu Options est un petit Control, le menu principal un plein écran)
 	top_level = true
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
 	position = Vector2.ZERO
@@ -60,7 +55,7 @@ func close() -> void:
 	closed.emit()
 
 
-## Échap ferme aussi le panneau
+# Échap ferme aussi le panneau
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()

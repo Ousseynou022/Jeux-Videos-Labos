@@ -56,7 +56,7 @@ func load_settings() -> void:
 		
 ## F11
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
+	if event.is_action_pressed("toggle_fullscreen"):
 		set_fullscreen(not fullscreen)
 		save_settings()
 		get_viewport().set_input_as_handled()

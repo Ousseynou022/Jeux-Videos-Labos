@@ -41,7 +41,6 @@ func _update_health_text(current: int, maximum: int) -> void:
 	health_text.text = "%d / %d" % [current, maximum]
 
 
-## Un cœur plein par vie restante, un cœur vide par vie perdue
 func update_lives() -> void:
 	for child in lives_box.get_children():
 		child.queue_free()

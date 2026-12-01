@@ -22,7 +22,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		if options_menu.visible:
-			options_menu.close()  # Échap ferme d'abord les options
+			options_menu.close()  
 		elif visible:
 			resume()
 		else:
@@ -43,7 +43,7 @@ func resume() -> void:
 
 
 func _on_restart_pressed() -> void:
-	get_tree().paused = false  # sinon la scène rechargée reste figée
+	get_tree().paused = false  
 	get_tree().reload_current_scene()
 
 

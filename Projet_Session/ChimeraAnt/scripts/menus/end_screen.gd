@@ -1,9 +1,8 @@
 extends Control
-## ÉCRAN DE FIN : s'affiche après la victoire contre la Reine ou quand on n'a plus de vies.
-## Le contenu change selon GameState.victory.
+## ÉCRAN DE FIN
 
-const VICTORY_COLOR := Color(1.0, 0.82, 0.3)   # or
-const DEFEAT_COLOR := Color(0.9, 0.15, 0.15)   # rouge sang
+const VICTORY_COLOR := Color(1.0, 0.82, 0.3)  
+const DEFEAT_COLOR := Color(0.9, 0.15, 0.15)  
 
 @export var music: AudioStream
 
@@ -51,7 +50,6 @@ func _ready() -> void:
 	replay_button.grab_focus()
 
 
-## Petite animation d'entrée : le titre grossit, puis le score défile
 func _play_intro() -> void:
 	title_label.pivot_offset = title_label.size / 2
 	title_label.scale = Vector2(0.3, 0.3)

@@ -1,8 +1,5 @@
 extends Node
-## Gestionnaire audio : musique (avec fondus), effets sonores et Mute (Ctrl+M).
-## Utilisation, de n'importe où :
-##   Audio.play_sfx("sword_hit")
-##   Audio.play_music(ma_musique)
+## Gestionnaire audio 
 
 const SFX := {
 	"sword_swing": preload("res://assets/audio/sfx/sword_swing.wav"),
@@ -22,7 +19,6 @@ const SFX := {
 	"level_up": preload("res://assets/audio/sfx/level_up.wav"),
 }
 
-# Réglage du volume de chaque son (en décibels, 0 = normal, -6 = moitié moins fort)
 const SFX_VOLUME_DB := {
 	"ui_move": -10.0,
 	"ui_select": -6.0,
@@ -32,8 +28,8 @@ const SFX_VOLUME_DB := {
 	"swarm_dive": -9.0,
 }
 
-const SFX_PLAYERS := 12     # nombre de sons pouvant jouer en même temps
-const FADE_TIME := 1.0      # durée des fondus entre deux musiques
+const SFX_PLAYERS := 12     
+const FADE_TIME := 1.0      
 const SILENT_DB := -40.0
 
 var muted := false
@@ -46,14 +42,12 @@ var _next_sfx := 0
 
 
 func _ready() -> void:
-	# Toujours actif : les sons de menu marchent aussi pendant la pause
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_music_a = _create_player("Music")
 	_music_b = _create_player("Music")
 	_current_music = _music_a
 	for i in SFX_PLAYERS:
 		_sfx_players.append(_create_player("SFX"))
-	# Sons d'interface automatiques pour TOUS les boutons du jeu
 	get_tree().node_added.connect(_on_node_added)
 	get_viewport().gui_focus_changed.connect(_on_focus_changed)
 
@@ -65,15 +59,12 @@ func _create_player(bus_name: String) -> AudioStreamPlayer:
 	return player
 
 
-# ------------------------------------------------------------- EFFETS SONORES
 
-## Joue un effet sonore. pitch_variation change un peu la hauteur à chaque fois
-## pour qu'un son répété (coups d'épée…) ne paraisse pas robotique.
+
 func play_sfx(sound_name: String, pitch_variation: float = 0.1) -> void:
 	if not SFX.has(sound_name):
 		push_warning("Son inconnu : " + sound_name)
 		return
-	# On prend le lecteur suivant dans la liste (le plus ancien est réutilisé)
 	var player := _sfx_players[_next_sfx]
 	_next_sfx = (_next_sfx + 1) % _sfx_players.size()
 	player.stream = SFX[sound_name]
@@ -82,9 +73,7 @@ func play_sfx(sound_name: String, pitch_variation: float = 0.1) -> void:
 	player.play()
 
 
-# ------------------------------------------------------------------- MUSIQUE
 
-## Lance une musique en fondu enchaîné. Si c'est déjà celle qui joue, on ne fait rien.
 func play_music(stream: AudioStream) -> void:
 	if stream == null:
 		stop_music()
@@ -115,7 +104,6 @@ func stop_music() -> void:
 	tween.tween_callback(music.stop)
 
 
-## Fait boucler la musique, quel que soit son format
 func _set_loop(stream: AudioStream) -> void:
 	if stream is AudioStreamOggVorbis or stream is AudioStreamMP3:
 		stream.loop = true
@@ -124,7 +112,6 @@ func _set_loop(stream: AudioStream) -> void:
 		stream.loop_end = int(stream.get_length() * stream.mix_rate)
 
 
-# --------------------------------------------------------------------- MUTE
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("mute"):
@@ -137,7 +124,6 @@ func toggle_mute() -> void:
 	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), muted)
 
 
-# ------------------------------------------------------- SONS D'INTERFACE
 
 func _on_node_added(node: Node) -> void:
 	if node is BaseButton:

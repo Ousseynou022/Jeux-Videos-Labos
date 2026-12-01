@@ -2,18 +2,19 @@ class_name Enemy
 extends CharacterBody2D
 ## Ennemi de base
 
+@warning_ignore("unused_signal")
 signal died
 signal health_changed(current: int, maximum: int)   
 
 @export var max_health := 3
 @export var patrol_speed := 120.0
 @export var chase_speed := 260.0
-@export var patrol_distance := 250.0  # demi-largeur de la zone de patrouille
-@export var detect_range := 550.0     # distance où il repère le joueur
-@export var attack_range := 130.0     # distance où il attaque
-@export var attack_cooldown := 1.2    # secondes entre deux attaques
+@export var patrol_distance := 250.0 
+@export var detect_range := 550.0    
+@export var attack_range := 130.0   
+@export var attack_cooldown := 1.2    
 @export var damage := 10
-@export var xp_reward := 25           # XP gagnée en la tuant
+@export var xp_reward := 25           
 
 var health := 0
 var player: Player = null
@@ -33,7 +34,6 @@ func _ready() -> void:
 	spawn_x = position.x
 
 
-## Ajuste les statistiques selon la classe choisie (D / A / S)
 func _apply_difficulty() -> void:
 	var diff := GameState.difficulty_data()
 	max_health = maxi(1, roundi(max_health * diff["enemy_health"]))
@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y += gravity * delta
 	cooldown_left = maxf(cooldown_left - delta, 0.0)
 
-	state_machine.physics_update(delta)  # l'état actif décide de la vitesse
+	state_machine.physics_update(delta)
 	move_and_slide()
 
 

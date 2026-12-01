@@ -10,11 +10,10 @@ signal closed
 @onready var help_button: Button = %HelpButton
 @onready var back_button: Button = %BackButton
 @onready var instructions_panel: InstructionsPanel = %InstructionsPanel
-@onready var options_panel: Control = $CenterContainer   # le panneau des réglages
+@onready var options_panel: Control = $CenterContainer   
 
 
 func _ready() -> void:
-	# On place les curseurs AVANT de connecter les signaux
 	master_slider.value = Settings.get_volume("Master")
 	music_slider.value = Settings.get_volume("Music")
 	sfx_slider.value = Settings.get_volume("SFX")
@@ -22,13 +21,11 @@ func _ready() -> void:
 	master_slider.value_changed.connect(_on_master_changed)
 	music_slider.value_changed.connect(_on_music_changed)
 	sfx_slider.value_changed.connect(_on_sfx_changed)
-	# Liste des difficultés (Classe D / A / S), remplie à partir de GameState
 	for diff in GameState.DIFFICULTIES:
 		difficulty_option.add_item(diff["label"])
 	difficulty_option.select(Settings.difficulty)
 	difficulty_option.item_selected.connect(_on_difficulty_selected)
 
-	# AIDE INTÉGRÉE : le bouton ouvre le panneau des instructions (toutes les touches)
 	help_button.pressed.connect(_on_help_pressed)
 	instructions_panel.closed.connect(_on_help_closed)
 
@@ -41,7 +38,7 @@ func open() -> void:
 
 
 func close() -> void:
-	instructions_panel.visible = false   # au cas où l'aide était ouverte
+	instructions_panel.visible = false  
 	options_panel.visible = true
 	Settings.save_settings()
 	visible = false
@@ -60,7 +57,6 @@ func _on_sfx_changed(value: float) -> void:
 	Settings.set_volume("SFX", value)
 
 
-## La nouvelle difficulté s'applique à la PROCHAINE partie (Jouer ou Recommencer)
 func _on_difficulty_selected(index: int) -> void:
 	Settings.difficulty = index
 

@@ -44,7 +44,6 @@ func _on_scores_button_pressed() -> void:
 	scores_panel.open()
 
 
-## Un panneau vient de se fermer 
 func _on_panel_closed(button: Button) -> void:
 	buttons_box.visible = true
 	button.grab_focus()

@@ -1,14 +1,12 @@
 class_name BossBar
 extends CanvasLayer
-## BARRE DE VIE DU BOSS : grande barre en bas de l'écran, créée entièrement en code.
-## Utilisation (dans arena.gd) :  var bar := BossBar.new(); add_child(bar); bar.setup(reine, "REINE CHIMÈRE")
-
+## BARRE DE VIE 
 const WIDTH := 1100.0
 const HEIGHT := 34.0
 
 var boss: Enemy
-var health_bar: ProgressBar   # vie actuelle (rouge)
-var trail_bar: ProgressBar    # « traînée » blanche qui rattrape la vraie vie (effet de dégâts)
+var health_bar: ProgressBar 
+var trail_bar: ProgressBar   
 var root: Control
 
 
@@ -29,11 +27,9 @@ func setup(target: Enemy, title: String) -> void:
 
 func _on_boss_health_changed(current: int, _maximum: int) -> void:
 	health_bar.value = current
-	# La barre blanche descend avec un léger retard : on voit combien on vient d'enlever
 	var tween := create_tween()
 	tween.tween_interval(0.35)
 	tween.tween_property(trail_bar, "value", float(current), 0.5).set_ease(Tween.EASE_OUT)
-	# Petit tremblement de la barre
 	var shake := create_tween()
 	shake.tween_property(root, "position:x", root.position.x + 8, 0.04)
 	shake.tween_property(root, "position:x", root.position.x - 8, 0.04)

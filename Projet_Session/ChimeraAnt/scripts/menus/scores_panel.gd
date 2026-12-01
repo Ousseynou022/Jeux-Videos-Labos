@@ -1,6 +1,6 @@
 class_name ScoresPanel
 extends Control
-## MEILLEURS SCORES : affiche le top 5 sauvegardé par GameState (user://scores.cfg).
+## MEILLEURS SCORES 
 
 signal closed
 
@@ -28,7 +28,6 @@ func close() -> void:
 	closed.emit()
 
 
-## Reconstruit le tableau (les scores ont pu changer depuis la dernière fois)
 func _refresh() -> void:
 	for child in scores_grid.get_children():
 		child.queue_free()
@@ -46,7 +45,7 @@ func _refresh() -> void:
 		var color := GOLD if i == 0 else LIGHT
 		_add_cell(str(i + 1), color)
 		_add_cell(str(entry["score"]), color)
-		_add_cell(entry.get("difficulty", "Classe A"), color)   # .get : vieux scores sans classe
+		_add_cell(entry.get("difficulty", "Classe A"), color)   
 		_add_cell(str(entry["level"]), color)
 		_add_cell(GameState.format_time(entry["time"]), color)
 		_add_cell("Victoire" if entry["victory"] else "Défaite", color)
