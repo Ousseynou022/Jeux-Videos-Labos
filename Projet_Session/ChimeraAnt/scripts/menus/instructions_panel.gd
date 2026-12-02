@@ -16,6 +16,8 @@ const CONTROLS := [
 	["F12", "—", "Mode débogage"],
 	["Ctrl + K", "—", "Triche : éliminer toutes les fourmis"],
 	["Ctrl + L", "—", "Triche : monter d'un niveau"],
+	["Ctrl + D", "—", "Triche : défaite immédiate"],
+	["Ctrl + V", "—", "Triche : victoire immédiate"],
 ]
 
 @onready var controls_grid: GridContainer = %ControlsGrid

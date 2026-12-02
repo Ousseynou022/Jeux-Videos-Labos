@@ -24,6 +24,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("cheat_level"):
 		cheat_level_up()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("cheat_lose"):
+		cheat_lose()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("cheat_win"):
+		cheat_win()
+		get_viewport().set_input_as_handled()
 
 func cheat_kill_all() -> void:
 	if get_tree().paused:
@@ -41,7 +47,20 @@ func cheat_level_up() -> void:
 		return
 	GameState.add_xp(GameState.xp_needed() - GameState.xp)
 	_show_toast("TRICHE : niveau %d" % GameState.level)
+	
 
+func cheat_lose() -> void:
+	if not GameState.timer_running:   
+		return
+	GameState.lives = 0
+	GameState.player_health = 0
+	GameState.finish_game(false)      
+
+
+func cheat_win() -> void:
+	if not GameState.timer_running:
+		return
+	GameState.finish_game(true)       
 
 func _show_toast(text: String) -> void:
 	var label := Label.new()
